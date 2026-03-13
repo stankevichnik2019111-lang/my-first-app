@@ -115,10 +115,21 @@ function renderGoal(text) {
     `;
     
     // Удаление при клике на крестик
-    li.querySelector('.delete-btn').addEventListener('click', () => {
+   // Станет так:
+li.querySelector('.delete-btn').addEventListener('click', () => {
+    // Вызываем стандартное окно подтверждения браузера
+    const confirmDelete = confirm("Ты точно хочешь удалить эту цель?");
+    
+    // Если пользователь нажал "ОК" (true)
+    if (confirmDelete) {
         li.remove();
-        saveGoals(); // Пересохраняем список после удаления
-    });
+        saveGoals();
+        console.log("Цель удалена");
+    } else {
+        // Если нажал "Отмена"
+        console.log("Удаление отменено");
+    }
+});
 
     list.appendChild(li);
 }
